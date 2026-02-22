@@ -39,6 +39,7 @@ jobs:
           - aarch64-apple-ios
           # WASM
           - wasm32-unknown-unknown
+          - wasm32-wasip1
         include:
           # Compile iOS sim on macOS
           - os: macos-latest
@@ -64,8 +65,11 @@ jobs:
       - name: Build (wasm)
         if: matrix.arch == 'wasm32-unknown-unknown'
         run: cargo build $TEST_MODE --verbose --target ${{ matrix.arch }} -p openmls -F js
+      - name: Build (wasi)
+        if: matrix.arch == 'wasm32-wasip1'
+        run: cargo build $TEST_MODE --verbose --target ${{ matrix.arch }} -p openmls -F wasi
       - name: Build
-        if: ${{ matrix.arch != 'wasm32-unknown-unknown'  }} 
+        if: ${{ matrix.arch != 'wasm32-unknown-unknown' && matrix.arch != 'wasm32-wasip1'  }} 
         run: cargo build $TEST_MODE --verbose --target ${{ matrix.arch }} -p openmls
 
   # Check feature powerset

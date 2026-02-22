@@ -62,7 +62,8 @@ OpenMLS provides the following features
 
 - **extensions-draft-08**: enable features defined in [MLS extensions draft-08](https://messaginglayersecurity.rocks/mls-extensions/draft-ietf-mls-extensions.html)
 - **fork-resolution**: helper functionality for [resolving forks](https://book.openmls.tech/user_manual/fork-resolution.html).
-- **js**: enable compilation to wasm
+- **js**: enable compilation to `wasm32-unknown-unknown` (browser-style WebAssembly)
+- **wasi**: enable compilation to `wasm32-wasi*` targets (e.g. `wasm32-wasip1`)
 
 <details>
 <summary>Developer features</summary>

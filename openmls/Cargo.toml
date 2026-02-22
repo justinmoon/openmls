@@ -75,6 +75,7 @@ js = [
     # enable randomness source
     "getrandom/wasm_js",
 ]
+wasi = []
 
 js-test = [
     "dep:getrandom_old",

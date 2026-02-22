@@ -78,3 +78,20 @@ jobs:
         run: |
           export CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=$HOME/.cargo-install/wasm-bindgen-cli/bin/wasm-bindgen-test-runner
           cargo test -p openmls -vv --target wasm32-unknown-unknown -F js,js-test
+
+  wasi:
+    runs-on: "ubuntu-latest"
+    steps:
+      # Checkout
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: Swatinem/rust-cache@v2
+
+      # Install toolchain
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+
+      - name: Check wasm32-wasip1 on linux
+        run: cargo check -p openmls -vv --target wasm32-wasip1 -F wasi
